@@ -20,7 +20,7 @@ from . import net
 from .lang import _ as tr
 
 PY2 = sys.version_info[0] == 2
-VERSION = '1.0.1'
+VERSION = '1.0.2'
 NAME = 'Jelly'
 DATA_DIR = '/etc/enigma2/jelly'
 
@@ -55,6 +55,8 @@ SETTINGS = [
 	('username', None, 'text', '', None),
 	('password', None, 'password', '', None),
 	('ui_lang', u'Jazyk nabídek', 'select', 'auto', [('auto', u'Podle přijímače'), ('cs', u'Čeština'), ('sk', u'Slovenčina'), ('pl', u'Polski'), ('en', u'English'), ('de', u'Deutsch')]),
+	('main_menu', u'Zobrazit v hlavním menu', 'bool', True, None),
+	('ext_menu', u'Zobrazit v menu rozšíření (modré tlačítko)', 'bool', True, None),
 	('device_name', u'Název zařízení na serveru', 'text', 'Enigma2', None),
 	('page_size', u'Počet položek na stránku', 'select', '100', [('50', '50'), ('100', '100'), ('200', '200')]),
 	('kvalita', u'Kvalita přehrávání', 'select', 'orig', QUALITY),

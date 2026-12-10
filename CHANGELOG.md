@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.2
+
+- Jelly can be shown in the receiver's main menu and in the extensions menu (blue button) – two options in Settings,
+  both on by default; a change applies at once, without a GUI restart.
+
 ## 1.0.1
 
 - Settings: option values (quality, subtitles…) are now shown in the menu language, not always in Czech.

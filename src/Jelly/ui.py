@@ -381,6 +381,17 @@ class JellyBrowser(Screen):
 
 
 # ── settings ───────────────────────────────────────────────────────────────────────────────────
+
+def znovu_nacist_pluginy():
+	"""seznam pluginů znovu (jako po instalaci pluginu) → Plugins() v plugin.py se zavolá s novým nastavením"""
+	try:
+		from Components.PluginComponent import plugins
+		from Tools.Directories import resolveFilename, SCOPE_PLUGINS
+		plugins.clearPluginList()
+		plugins.readPluginList(resolveFilename(SCOPE_PLUGINS))
+	except Exception as e:
+		log('reload plugins: %s' % e)
+
 class JellySettings(Screen):
 	"""own list (not ConfigList): the same readable font on every image – some (VTi) draw config lists in a tiny
 	skin font without Czech letters. LEFT/RIGHT change the value, OK too (text → keyboard)."""
@@ -394,6 +405,7 @@ class JellySettings(Screen):
 
 	BQ = ('enable_userbouquet', 'xmlepg_days', 'enable_picons', 'bouquet_player')
 	ALL = ('ui_lang', 'lang', 'page_size')
+	MENU = ('main_menu', 'ext_menu', 'ui_lang')     # mění položky v nabídkách přijímače
 
 	def __init__(self, session):
 		Screen.__init__(self, session)
@@ -418,7 +430,7 @@ class JellySettings(Screen):
 			'left': lambda: self.change(KEY_LEFT), 'right': lambda: self.change(KEY_RIGHT),
 			'up': lambda: self.move(-1), 'down': lambda: self.move(1),
 		}, -1)
-		self.before = dict((k, getattr(c, k).value) for k in self.BQ + self.ALL)
+		self.before = dict((k, getattr(c, k).value) for k in self.BQ + self.ALL + self.MENU)
 		self.onLayoutFinish.append(self._first)
 
 	def _first(self):
@@ -502,6 +514,8 @@ class JellySettings(Screen):
 				bouquet.start_server(get_provider())
 		from . import lang
 		lang.reset()                 # menu language may have changed
+		if any(getattr(c, k).value != self.before[k] for k in self.MENU):
+			znovu_nacist_pluginy()   # hlavní menu / menu rozšíření hned podle nastavení, bez restartu GUI
 		self.close(True)
 
 	def cancel(self):
