@@ -75,9 +75,22 @@ URL="%(url)s"
 SHA="%(sha)s"
 T=/tmp/jelly.ipk
 echo "Jelly %(ver)s: downloading..."
-if command -v curl >/dev/null 2>&1; then curl -fsSL -o $T "$URL"; else wget -q -O $T "$URL"; fi || { echo "Download failed"; exit 1; }
+# old images have outdated CA certificates: verified download first, then without the certificate check -
+# the package is then accepted only when its SHA-256 matches
+OK=; INSECURE=
+command -v curl >/dev/null 2>&1 && curl -fsSL -o $T "$URL" 2>/dev/null && OK=1
+[ -z "$OK" ] && wget -q -O $T "$URL" 2>/dev/null && OK=1
+if [ -z "$OK" ]; then
+  INSECURE=1
+  command -v curl >/dev/null 2>&1 && curl -fsSLk -o $T "$URL" 2>/dev/null && OK=1
+  [ -z "$OK" ] && wget -q --no-check-certificate -O $T "$URL" 2>/dev/null && OK=1
+  [ -z "$OK" ] && wget -q -O $T "$(echo "$URL" | sed 's#^https:#http:#')" 2>/dev/null && OK=1
+fi
+[ -n "$OK" ] || { echo "Download failed"; rm -f $T; exit 1; }
 if command -v sha256sum >/dev/null 2>&1; then
   [ "$(sha256sum $T | cut -d' ' -f1)" = "$SHA" ] || { echo "Checksum mismatch - not installing"; rm -f $T; exit 1; }
+elif [ -n "$INSECURE" ]; then
+  echo "Cannot verify the download (no sha256sum) - not installing"; rm -f $T; exit 1
 fi
 if ! command -v opkg >/dev/null 2>&1; then echo "opkg not found (DreamOS is not supported yet)"; rm -f $T; exit 1; fi
 opkg install --force-reinstall --force-downgrade $T || { rm -f $T; exit 1; }
