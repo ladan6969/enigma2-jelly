@@ -210,7 +210,7 @@ def set_setting(key, value):
 		_mem_settings[key] = value
 
 
-# ── errors (same names as the ArchivCZSK tools the provider was written for) ──
+# ── errors ──
 class AddonErrorException(Exception):
 	pass
 
@@ -271,7 +271,7 @@ class Result(object):
 
 
 class Provider(object):
-	"""base for the Jellyfin provider – Kodi/ArchivCZSK-like API"""
+	"""base for the Jellyfin provider – directory/video items, menus and questions to the user"""
 
 	def __init__(self):
 		self.name = NAME

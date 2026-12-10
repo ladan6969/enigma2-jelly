@@ -3,7 +3,7 @@
 <img src="jelly-logo.png" alt="Jelly" width="240">
 
 Jelly is a standalone Enigma2 plugin for your **Jellyfin** server: films, series and live TV on a satellite receiver.
-It needs no ArchivCZSK or other framework and runs on **Python 2.7 and Python 3**. It is tested on openATV 7.5
+It is a standalone plugin and runs on **Python 2.7 and Python 3**. It is tested on openATV 7.5
 (Python 3.12) and VTi 15 (Python 2.7), and is written for other images too (OpenPLi, OpenViX, …).
 
 *Česky níže.*
@@ -70,8 +70,8 @@ GPL-2.0, see [LICENSE](LICENSE). Parts of the Jellyfin client logic (device prof
 
 ## Česky
 
-Jelly je samostatný plugin pro Enigma2: filmy, seriály a živá TV z vašeho serveru **Jellyfin**. Nepotřebuje
-ArchivCZSK, běží na Pythonu 2.7 i 3 (vyzkoušeno na openATV 7.5 a VTi 15).
+Jelly je samostatný plugin pro Enigma2: filmy, seriály a živá TV z vašeho serveru **Jellyfin**. Běží na
+Pythonu 2.7 i 3 (vyzkoušeno na openATV 7.5 a VTi 15).
 
 - Procházení knihoven, plakáty a popisy, hledání, abeceda, žánry, roky.
 - Pokračování od uložené pozice, další díl seriálu, výběr verze, kvalita (originál nebo překódování).
