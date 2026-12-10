@@ -433,7 +433,7 @@ class JellySettings(Screen):
 				return _u(_('ano') if cfg.value else _('ne'))
 			if isinstance(cfg, ConfigText):
 				return _u(cfg.value)
-			return _u(cfg.getText())
+			return _u(_(cfg.getText()))      # popisky voleb jsou česky – přeložit podle jazyka nabídek
 		except Exception:
 			return _u(str(cfg.value))
 

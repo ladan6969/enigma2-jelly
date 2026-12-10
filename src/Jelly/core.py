@@ -20,7 +20,7 @@ from . import net
 from .lang import _ as tr
 
 PY2 = sys.version_info[0] == 2
-VERSION = '1.0.0'
+VERSION = '1.0.1'
 NAME = 'Jelly'
 DATA_DIR = '/etc/enigma2/jelly'
 

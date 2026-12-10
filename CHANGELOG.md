@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.1
+
+- Settings: option values (quality, subtitles…) are now shown in the menu language, not always in Czech.
+
 ## 1.0.0
 
 - First standalone release: Jellyfin browsing, playback with resume and progress reporting, next episode, version
